@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ŞARJ SÜRESİ VE MALİYET HESAPLAYICI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>ŞARJ SÜRESİ VE MALİYET HESAPLAYICI</h1>
+        <p>İNCİROĞLU OTOMOTİV | BMW Dijital Deneyim Projesi</p>
+        <div style="margin-top: 10px; color: #64748b; font-size: 0.9rem;">
+            Tarife ve Güç Odaklı Gerçek Zamanlı Simülasyon Algoritması
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <div class="grid-container">
+            <div class="grid-col">
+                <div class="card">
+                    <div class="card-title">İstasyon &amp; Model Seçimi</div>
+                    
+                    <div class="form-group">
+                        <label for="stationType">Şarj İstasyon Tipi / Tarifesi</label>
+                        <select id="stationType">
+                            <option value="AC-HOME-11">Ev / İş Yeri - 11 kW AC (4.50 TL/kWh)</option>
+                            <option value="AC-WORK-22" selected>Ev / İş Yeri - 22 kW AC (4.50 TL/kWh)</option>
+                            <option value="DC-FAST-60">Hızlı Şarj İstasyonu - 60 kW DC (14.00 TL/kWh)</option>
+                            <option value="DC-FAST-120">Hızlı Şarj İstasyonu - 120 kW DC (14.00 TL/kWh)</option>
+                            <option value="DC-ULTRA-175">Ultra Hızlı Şarj - 175 kW DC (14.00 TL/kWh)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="batteryCapacity">Araç Batarya Kapasitesi (kWh)</label>
+                        <input type="number" id="batteryCapacity" value="80" min="10" max="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chargingPower">Şarj Gücü (kW)</label>
+                        <input type="number" id="chargingPower" value="22" min="1" max="350">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Şarj Durum Seviyeleri</div>
+                    
+                    <div class="form-group">
+                        <label for="currentCharge">Mevcut Şarj Seviyesi (%):</label>
+                        <div class="range-container">
+                            <input type="range" id="currentCharge" min="0" max="99" value="20">
+                            <div class="range-val" id="currentChargeVal">%20</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetCharge">Hedef Şarj Seviyesi (%):</label>
+                        <div class="range-container">
+                            <input type="range" id="targetCharge" min="1" max="100" value="80">
+                            <div class="range-val" id="targetChargeVal">%80</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-col">
+                <div class="card results-panel">
+                    <div class="card-title" style="border-left-color: #4ade80;">Hesaplama Çıktıları</div>
+                    
+                    <div class="metric-row">
+                        <div class="metric-label">Aktif Şarj Tipi</div>
+                        <div class="metric-value" id="resType">AC Şarj</div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-label">Uygulanan Tarife Fiyatı</div>
+                        <div class="metric-value" id="resTariff" style="color: #38bdf8;">4.50 TL / kWh</div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-label">Uygulanan Net Enerji</div>
+                        <div class="metric-value" id="resNetEnergy">48.00 kWh</div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-label">Kayıplar Dahil Brüt Enerji</div>
+                        <div class="metric-value" id="resGrossEnergy">53.33 kWh</div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-label">Tahmini Şarj Süresi</div>
+                        <div class="metric-value highlight-time" id="resDuration">2 saat 25 dakika</div>
+                    </div>
+
+                    <div class="total-cost-box">
+                        <div class="metric-label" style="font-weight: 600; color: #4ade80;">TOPLAM MALİYET</div>
+                        <div class="metric-value highlight-cost" id="resCost">240.00 TL</div>
+                    </div>
+
+                    <div class="info-box" id="infoBox">
+                        <strong>AC Şarj Bilgisi:</strong> Ev/İş yeri şarjlarında verimlilik %90 olarak kabul edilir.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-left">BMW GENIUS M. TUGAY KARSANTI</div>
+        <div class="footer-right">İNCİROĞLU OTOMOTİV</div>
+    </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
